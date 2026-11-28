@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --cream-bg: #F3EFE3;
+  --white: #FFFFFF;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --primary-green: #14532D;
+  --sage: #C2C7B3;
+  --peach: #F7C8B2;
+  --mustard: #E1A44B;
+  --yellow-cta: #FACC15;
+  --border: #E5DDD0;
+  --red-accent: #D44225;
+}
+
+@theme inline {
+  --color-cream: #F3EFE3;
+  --color-ink: #1A1A1A;
+  --color-muted: #6B6B6B;
+  --color-forest: #14532D;
+  --color-sage: #C2C7B3;
+  --color-peach: #F7C8B2;
+  --color-mustard: #E1A44B;
+  --color-cta: #FACC15;
+  --color-border-warm: #E5DDD0;
+  --color-crimson: #D44225;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}
