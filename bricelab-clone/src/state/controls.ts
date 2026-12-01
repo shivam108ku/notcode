@@ -334,11 +334,11 @@ export const environmentControls = defineControls({
       ridgeColor: "#080d16",
       ridgeHeight: 5.3,
       ridgeSoftness: 3.05,
-      lightIntensity: 1.05,
-      ambientIntensity: 0.26,
-      envIntensity: 0.48,
+      lightIntensity: 0.8,
+      ambientIntensity: 0.15,
+      envIntensity: 0.35,
       skyVisible: true,
-      backgroundIntensity: 1.05,
+      backgroundIntensity: 1,
     }
   ),
 });

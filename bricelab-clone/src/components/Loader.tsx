@@ -314,8 +314,8 @@ function useGaugeProgress(
       const dt = Math.min(100, now - last);
       last = now;
       const target = warmup.progress;
-      const spring = (target - shown) * (1 - Math.exp(-dt / 150));
-      const step = Math.min(Math.max(spring, dt / 2000), dt / 1000);
+      const spring = (target - shown) * (1 - Math.exp(-dt / 90));
+      const step = Math.min(Math.max(spring, dt / 900), dt / 450);
       shown = Math.min(target, shown + step);
       paint(shown);
       if (shown >= 1 && warmup.ready) {
@@ -358,7 +358,7 @@ function useHoldCharge(onComplete: () => void, onUpdate: (v: number) => void) {
   return {
     press: () => {
       if (prefersReducedMotion()) return completeRef.current();
-      run(1, 900 * (1 - valRef.current.value), "linear", () => completeRef.current());
+      run(1, 650 * (1 - valRef.current.value), "linear", () => completeRef.current());
     },
     release: () => {
       const cur = valRef.current.value;
@@ -616,9 +616,9 @@ export function Loader({
               <i className="progress-tail [background-image:repeating-conic-gradient(var(--brand-accent)_0%_15%,transparent_0%_50%)] [background-size:4px_4px]" />
             </div>
 
-            <div className="relative col-start-1 row-start-1">
+            <div className="relative col-start-1 row-start-1 bg-black/65 px-2.5 py-0.5 backdrop-blur-xs">
               <p
-                className={`${PROMPT_CLASS} prompt px-1 whitespace-nowrap text-ink`}
+                className={`${PROMPT_CLASS} prompt px-1 whitespace-nowrap text-ink drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]`}
                 data-text="Hold to enter the lab"
                 {...motionKey("prompt")}
               >
@@ -630,9 +630,9 @@ export function Loader({
                 style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
                 {...motionKey("sweep")}
               />
-              <div className="hint absolute top-full left-1/2 -translate-x-1/2">
+              <div className="hint mt-1 bg-black/65 px-2 py-0.5 absolute top-full left-1/2 -translate-x-1/2">
                 <p
-                  className={`${PROMPT_CLASS} whitespace-nowrap text-ink-2`}
+                  className={`${PROMPT_CLASS} whitespace-nowrap text-ink-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]`}
                   data-text="or hold Space"
                   {...motionKey("prompt")}
                 >

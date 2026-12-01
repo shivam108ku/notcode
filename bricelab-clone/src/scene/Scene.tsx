@@ -6,8 +6,6 @@ import { ControlsProvider, useControlValues, useSetControlValue } from "../state
 import { getMarkSources, publishProjectedMarks, type ProjectedMark } from "../state/marks";
 import { forceWebGL, quality, runtimeStore, useQualityValue } from "../state/quality";
 import {
-  AtriumGeometry,
-  AtriumPoints,
   BlueprintGrid,
   DustField,
   FogLamp,
@@ -15,9 +13,9 @@ import {
   LightShafts,
   MistField,
   SkyDome,
-  Vegetation,
   VolumetricFog,
 } from "./Atrium";
+import { CyberSanctuaryBackground, NeuralConstellationPoints } from "./CustomBackground";
 import { Chamber, Curtain, Marks3D } from "./Chamber";
 import { CameraRig, PostFX, RevealController } from "./CameraPost";
 
@@ -39,9 +37,8 @@ const SCENE_ITEMS: SceneItemDef[] = [
   { id: "chamber", position: [-6, -0.06, -6], render: () => <Chamber /> },
   { id: "curtain", position: [-6, -0.06, -6], render: () => <Curtain /> },
   { id: "marks", position: [-6, -0.06, -6], render: () => <Marks3D /> },
-  { id: "atrium", position: [-6, -0.06, -6], render: () => <AtriumGeometry /> },
-  { id: "vegetation", position: [-6, -0.06, -6], render: () => <Vegetation /> },
-  { id: "atriumPoints", position: [-6, -0.06, -6], render: () => <AtriumPoints /> },
+  { id: "atrium", position: [-6, -0.06, -6], render: () => <CyberSanctuaryBackground /> },
+  { id: "atriumPoints", position: [-6, -0.06, -6], render: () => <NeuralConstellationPoints /> },
   { id: "dust", position: [0, 0, 0], render: () => <DustField /> },
   { id: "shaftA", position: [-5.388, -0.902, -1.424], rotation: [0, 0, 1.717], render: () => <LightShafts /> },
   { id: "shaftB", position: [-3, 0, 5], scale: [0.5, 1, 0.6], render: () => <LightShafts /> },

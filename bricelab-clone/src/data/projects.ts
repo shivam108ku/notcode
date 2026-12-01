@@ -52,27 +52,27 @@ export const PROJECTS: ProjectMeta[] = [
 
 export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
   shoro: {
-    headline: "Agentic RAG exam-prep engineered for sub-3s AI mastery.",
-    line: "Full-stack AI learning platform built on Next.js 15, React 19, TypeScript, and Cloudflare Workers via OpenNext with LangChain, Pinecone, OpenAI embeddings, Mem0 memory, and a dual REST + GraphQL Apollo API.",
+    headline: "MCP tool-calling AI agents & sub-3s Agentic RAG at Shoro AI.",
+    line: "Current Full Stack AI engineering work at Shoro AI — architecting Model Context Protocol (MCP) agent servers, autonomous tool-calling pipelines, Agentic RAG (LangChain, Pinecone, OpenAI), Mem0 memory, and a REST + GraphQL Apollo mesh on Next.js 15 & Cloudflare Workers.",
     highlights: [
+      "Architecting Model Context Protocol (MCP) servers & multi-agent AI workflows enabling autonomous tool calling, dynamic context retrieval, and adaptive study coaching.",
       "Engineered an Agentic RAG pipeline with LangChain, Pinecone vector DB, and OpenAI embeddings with LLM query rewriting, cutting response times to sub-3s.",
-      "Built a conversational AI tutor featuring a Mem0 memory layer, real-time streaming responses, and adaptive quizzes generated from learner performance.",
-      "Designed a dual API architecture (REST + GraphQL via Apollo Server) with a shared service layer and 20+ resolvers powering multi-country curriculum.",
-      "Delivered smart flashcards, dynamic roadmaps, scenario practice, Clerk Auth, Redux Toolkit, dynamic 50K+ URL sitemaps, and next-intl localization.",
+      "Built a conversational AI tutor featuring a Mem0 persistent memory layer, real-time streaming responses, and adaptive quizzes driven by learner telemetry.",
+      "Designed a dual API architecture (REST + GraphQL via Apollo Server) with a shared service layer, Clerk Auth, Redux Toolkit, and 50K+ localized routes on Cloudflare Workers.",
     ],
-    tags: ["Next.js 15", "Agentic RAG", "Cloudflare Workers", "GraphQL"],
-    captions: ["Agentic RAG Architecture", "Mem0 Adaptive AI Tutor", "Dual REST & GraphQL Mesh", "50K+ URL Multi-Locale Edge"],
+    tags: ["MCP & AI Agents", "Agentic RAG", "Next.js 15 · Workers", "GraphQL · Mem0"],
+    captions: ["MCP Multi-Agent Runtime", "Sub-3s Agentic RAG Mesh", "Mem0 Adaptive AI Tutor", "Dual REST + GraphQL Edge"],
     client: "Shoro AI (Canada · Remote)",
-    role: "Full Stack Engineer",
-    year: "Apr 2026 – Present",
-    what: "AI Exam-Prep Platform",
-    live: "https://shoro.ai/",
+    role: "Full Stack Engineer (Current)",
+    year: "Apr 2026 – Now",
+    what: "Work Exp · MCP & Agents",
+    live: "https://www.shoro.ai/us",
   },
   "nearest-library": {
     headline: "Multi-tenant SaaS & live seat-map engine powering real study spaces.",
-    line: "Founded and shipped a production mobile SaaS on Google Play Store with React Native, Expo, Node.js, Express, MongoDB, Firebase FCM, Redis caching, and Gemini AI — onboarding 10+ paying libraries.",
+    line: "Founded and shipped a production mobile SaaS on Google Play Store & web (nearestlibrary.in) with React Native, Expo, Node.js, Express, MongoDB, Firebase FCM, Redis caching, and Gemini AI — onboarding 10+ paying libraries.",
     highlights: [
-      "Founded and shipped a production SaaS app on Google Play Store onboarding 10+ libraries and generating active paid subscriptions.",
+      "Founded and shipped a production SaaS app on Google Play Store & nearestlibrary.in onboarding 10+ libraries and generating active paid subscriptions.",
       "Architected a multi-tenant Super Admin console for library owners to manage seat allocations, student registrations, fee records, and attendance.",
       "Engineered an interactive seat-map engine with live grid/list availability and one-tap bookings wired to Firebase FCM and Twilio SMS alerts.",
       "Built a zero-update Remote Festival Animation System with Rive vectors on Firebase Hosting, JWT + Expo SecureStore, Redis caching, and Gemini AI.",
@@ -81,8 +81,9 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     captions: ["Interactive Seat-Map Engine", "Multi-Tenant Super Admin", "OTA Rive Festival System", "JWT + Redis + Gemini Core"],
     client: "Own Startup",
     role: "Founder · Full Stack Mobile",
-    year: "Aug 2026 – Present",
-    what: "Multi-Tenant SaaS App",
+    year: "Aug 2026 – Now",
+    what: "Own Startup · SaaS",
+    live: "https://www.nearestlibrary.in/",
   },
   brainrot: {
     headline: "Stop doomscrolling with a live short-video swipe counter & habit meter.",
@@ -98,7 +99,7 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     client: "Google Play Release",
     role: "Creator · Mobile Engineer",
     year: "2026",
-    what: "Android App · Stop Doomscrolling",
+    what: "Play Store App",
     live: "https://play.google.com/store/apps/details?id=com.shivam.brainrot",
   },
   strikes: {
@@ -114,9 +115,9 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     captions: ["Strikes Learning Platform", "Batched Judge0 Runner", "TP Stream Microservices", "Docker + Multi-Layer Cache"],
     client: "Coder Army (Remote)",
     role: "Full Stack Developer Intern",
-    year: "Aug 2025 – Present",
-    what: "EdTech Platform & Microservices",
-    live: "https://coderarmy.in/",
+    year: "Aug 2025 – Now",
+    what: "Work Exp · Internship",
+    live: "https://strikes.in/",
   },
 };
 
@@ -125,7 +126,7 @@ export const MEDIA_CLIPS: Record<string, MediaClip> = {};
 export const EXPERIENCE_ITEMS = [
   {
     company: "Shoro AI",
-    url: "https://shoro.ai/",
+    url: "https://www.shoro.ai/us",
     role: "Full Stack Engineer",
     period: "Apr 2026 – Present",
     location: "Canada (Remote)",
@@ -133,7 +134,7 @@ export const EXPERIENCE_ITEMS = [
   },
   {
     company: "Coder Army (Strikes)",
-    url: "https://coderarmy.in/",
+    url: "https://strikes.in/",
     role: "Full Stack Developer Intern",
     period: "Aug 2025 – Present",
     location: "Remote",
@@ -146,6 +147,7 @@ export const RESUME_PROJECTS = [
     title: "Nearest Library [Own Startup]",
     stack: "React Native, Expo, Node.js, Express, MongoDB, Firebase",
     period: "Aug 2026 – Present",
+    url: "https://www.nearestlibrary.in/",
     bullets: PROJECT_COPY["nearest-library"].highlights,
   },
   {
@@ -179,8 +181,10 @@ export const ABOUT_COPY = {
   links: [
     ["LinkedIn", "https://www.linkedin.com/in/shivam-kumar108"],
     ["GitHub", "https://github.com/shivam108ku"],
+    ["Nearest Library", "https://www.nearestlibrary.in/"],
     ["BrainRot · Play Store", "https://play.google.com/store/apps/details?id=com.shivam.brainrot"],
-    ["Shoro AI", "https://shoro.ai/"],
+    ["Shoro AI", "https://www.shoro.ai/us"],
+    ["Strikes", "https://strikes.in/"],
   ] as const,
   skills: [
     ["Languages", ["JavaScript", "TypeScript", "Python", "HTML / CSS"]],

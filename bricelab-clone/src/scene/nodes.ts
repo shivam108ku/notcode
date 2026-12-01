@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import * as THREE from "three/webgpu";
 import {
   abs,
@@ -1044,18 +1044,18 @@ export const waveControls = defineControls({
       curve: 2.2,
       descent: 1,
       edgeAngle: 30,
-      lineColor: "#ff6675",
-      lineOpacity: 1.55,
-      lineGlow: 0.75,
+      lineColor: "#ff2a3c",
+      lineOpacity: 1.85,
+      lineGlow: 2.2,
       pulseSpeed: 6,
       pulseAmount: 0.6,
       trail: 40,
       trailFloor: 0.2,
       wireLevel: 0.5,
       wellRadius: 7,
-      bandColor: "#ff2a3c",
-      bandWidth: 9.2,
-      bandGlow: 0.5,
+      bandColor: "#ff2638",
+      bandWidth: 5.5,
+      bandGlow: 4.5,
       trailLength: 12,
       trailGlow: 2,
       dripDensity: 2,
@@ -1114,4 +1114,51 @@ export function softBoxVolumeMask(localPos: any, dims: { width: any; depth: any;
     smoothstep(dims.length, dims.length.sub(max(dims.topFade, 0.001)), localPos.y)
   );
   return xz.mul(y);
+}
+
+// ---------------------------------------------------------------------------
+// Live MCP / AI Agent Multi-Shader Engine
+// ---------------------------------------------------------------------------
+export type ShaderPresetId = "core" | "mcpMesh" | "agentScan" | "crimsonPulse";
+
+export const SHADER_PRESETS: { id: ShaderPresetId; code: string; label: string; desc: string }[] = [
+  { id: "core", code: "01", label: "Silicon Core", desc: "Clean sculptural white + red interaction" },
+  { id: "mcpMesh", code: "02", label: "MCP Graph", desc: "Synaptic MCP packet waves" },
+  { id: "agentScan", code: "03", label: "Agent Scan", desc: "Diagonal laser tomography slices" },
+  { id: "crimsonPulse", code: "04", label: "Neural Flux", desc: "Crimson plasma resonance core" },
+];
+
+export const SHADER_UNIFORMS = {
+  /** Weights for [core, mcpMesh, agentScan, crimsonPulse] — defaults to crisp Silicon Core white with red interaction. */
+  modeMix: uniform(new THREE.Vector4(1, 0, 0, 0)),
+};
+
+let activeShaderPreset: ShaderPresetId = "core";
+const shaderListeners = new Set<() => void>();
+
+export function getShaderPreset(): ShaderPresetId {
+  return activeShaderPreset;
+}
+
+export function setShaderPreset(id: ShaderPresetId) {
+  if (activeShaderPreset === id) return;
+  activeShaderPreset = id;
+  SHADER_UNIFORMS.modeMix.value.set(
+    id === "core" ? 1 : 0,
+    id === "mcpMesh" ? 1 : 0,
+    id === "agentScan" ? 1 : 0,
+    id === "crimsonPulse" ? 1 : 0
+  );
+  for (const l of shaderListeners) l();
+}
+
+export function useShaderPreset(): ShaderPresetId {
+  return useSyncExternalStore(
+    (cb) => {
+      shaderListeners.add(cb);
+      return () => shaderListeners.delete(cb);
+    },
+    getShaderPreset,
+    getShaderPreset
+  );
 }

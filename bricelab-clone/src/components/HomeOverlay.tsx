@@ -52,6 +52,7 @@ import {
   useProjectIndex,
 } from "../state/navigation";
 import { quality, runtimeStore, showFpsHud } from "../state/quality";
+import { ABOUT_COPY } from "../data/projects";
 import { PixelArrow } from "./Icons";
 
 const { key: homeKey } = makeMotionKeys(["nav", "rail", "shade", "meta", "title", "cta", "hint"]);
@@ -141,15 +142,43 @@ function hoverAllCtas(active: boolean) {
   for (const btn of ctaRefs) hoverInvert(btn, active);
 }
 
-function CalloutTagChips({ tags }: { tags: string[] }) {
+function CalloutTagChips({ tags, highlightFirst = false }: { tags: string[]; highlightFirst?: boolean }) {
   return (
-    <span className="flex gap-1">
+    <span className="flex flex-wrap gap-1">
       {tags.map((t, i) => (
-        <span key={i} className={`${READOUT_CLASS} ${TEXT_TRIM_CLASS} border border-white/20 px-1.5`} {...homeKey("meta")}>
-          <ScrambleSwapText className={`${READOUT_CLASS} text-ink-2`} text={t} />
+        <span
+          key={i}
+          className={`${READOUT_CLASS} ${TEXT_TRIM_CLASS} border px-1.5 ${
+            highlightFirst && i === 0 ? "border-accent/55 bg-accent/10 text-ink" : "border-white/20"
+          }`}
+          {...homeKey("meta")}
+        >
+          <ScrambleSwapText className={`${READOUT_CLASS} ${highlightFirst && i === 0 ? "text-ink" : "text-ink-2"}`} text={t} />
         </span>
       ))}
     </span>
+  );
+}
+
+const INDEX_KIND_BADGE: Record<string, string> = {
+  Work: "EXP",
+  Startup: "SAAS",
+  "Play Store": "APP",
+  Internship: "INT",
+};
+
+function FooterQuickLinks() {
+  const [, githubUrl] = ABOUT_COPY.links[1];
+  const [, linkedinUrl] = ABOUT_COPY.links[0];
+  return (
+    <div className="pointer-events-auto flex items-center gap-4">
+      <a className="text-ink-3 transition-colors hover:text-ink" href={githubUrl} rel="noreferrer" target="_blank">
+        GitHub ↗
+      </a>
+      <a className="text-ink-3 transition-colors hover:text-ink" href={linkedinUrl} rel="noreferrer" target="_blank">
+        LinkedIn ↗
+      </a>
+    </div>
   );
 }
 
@@ -168,7 +197,8 @@ function DesktopCallout({ index }: { index: number }) {
           shown = true;
           setPlaced(true);
         }
-        ref.current.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+        const safeX = Math.min(pt.x, Math.max(180, window.innerWidth - 360));
+        ref.current.style.transform = `translate(${safeX}px, ${pt.y}px)`;
       }
     });
   }, []);
@@ -179,8 +209,11 @@ function DesktopCallout({ index }: { index: number }) {
         className="absolute grid w-max translate-y-1/2 justify-items-start gap-2 whitespace-nowrap"
         style={{ bottom: 0, left: CALLOUT_GAP }}
       >
-        <CalloutTagChips tags={[copy.what, copy.year]} />
-        <ScrambleSwapText className={`${DISPLAY_LINE_CLASS} text-[56px] uppercase`} text={project.title} {...homeKey("title")} />
+        <CalloutTagChips highlightFirst={project.kind === "Work"} tags={[copy.what, copy.year]} />
+        <ScrambleSwapText className={`${DISPLAY_LINE_CLASS} text-[54px] uppercase`} text={project.title} {...homeKey("title")} />
+        <span className={`${READOUT_CLASS} bg-black/55 px-1.5 py-0.5 text-ink-2`} {...homeKey("meta")}>
+          {copy.tags.slice(0, 2).join(" · ")}
+        </span>
         <button
           ref={(el) => {
             if (el) {
@@ -753,6 +786,9 @@ export function HomeOverlay({
                       style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }}
                     />
                   </span>
+                  <span className={`ml-1.5 text-[9px] ${idx === index ? "text-accent" : "text-ink-4"}`}>
+                    [{INDEX_KIND_BADGE[proj.kind] ?? proj.kind}]
+                  </span>
                 </button>
               </li>
             ))}
@@ -800,6 +836,9 @@ export function HomeOverlay({
         className={`${READOUT_CLASS} absolute right-8 bottom-6 left-8 grid grid-cols-12 items-center gap-x-6 text-ink-3 max-md:right-5 max-md:left-5 max-md:grid-cols-4 max-md:gap-x-4`}
         {...homeKey("hint")}
       >
+        <div className="col-span-6 col-start-1 max-md:hidden">
+          {!isOpen && <FooterQuickLinks />}
+        </div>
         <span ref={coordsRef} className="col-span-2 col-start-9 tabular-nums max-md:hidden">
           x 0.500 · y 0.500
         </span>

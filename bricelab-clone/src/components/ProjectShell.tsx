@@ -33,6 +33,7 @@ import {
 } from "../state/controls";
 import { emitScrollProgress, setNavTucked } from "../state/marks";
 import { getOpenedAt, goHome, openAbout, selectProjectIndex } from "../state/navigation";
+import { ProjectVisualShowcase } from "./ProjectVisualShowcase";
 
 export function SlideRevealLabel({ text }: { text: string }) {
   const cls = "block transition-transform duration-[1600ms] ease-[cubic-bezier(0.19,1,0.22,1)]";
@@ -377,7 +378,10 @@ export function ProjectMediaFigure({
 
   return (
     <figure ref={figRef} className={`grid gap-2.5 ${className}`} {...pageMotionKey("media")}>
-      <div className="relative overflow-hidden border border-white/10 bg-void" style={{ aspectRatio: `${w} / ${h}` }}>
+      <div
+        className="relative overflow-hidden border border-white/10 bg-void"
+        style={clip ? { aspectRatio: `${w} / ${h}` } : { minHeight: 270 }}
+      >
         <div ref={innerRef} className="absolute inset-0 will-change-transform" style={{ transform: `scale(${1 + bleed})` }}>
           {clip && base && (
             <ProgressiveMedia base={base} kind={clip.kind} lead={slot === 0} size={isMobileWidth() ? ".sm" : ""} />
@@ -385,15 +389,16 @@ export function ProjectMediaFigure({
           {!clip && <FallbackMediaAtmosphere seed={index * 7 + slot} still={still} />}
         </div>
         {!clip && (
-          <div className="relative flex h-full flex-col justify-between p-6 max-md:p-4">
+          <div className="relative flex h-full min-h-[260px] flex-col justify-between gap-4 p-6 max-md:p-4">
             <div className={`${READOUT_CLASS} flex justify-between gap-3 text-accent`}>
               <span>
                 {PROJECTS[index].title} // {padIndex(slot)}
               </span>
               <span className="text-ink-3">{projCopy.what}</span>
             </div>
+            <ProjectVisualShowcase projectId={PROJECTS[index].id} slot={slot} />
             {highlight && (
-              <p className="max-w-[36ch] font-body text-[18px] leading-[1.45] font-extralight text-ink max-md:text-[14px]">
+              <p className="max-w-[42ch] font-body text-[15px] leading-[1.45] font-extralight text-ink max-md:text-[13px]">
                 {highlight}
               </p>
             )}
@@ -530,10 +535,14 @@ export function ProjectScrollCue() {
 
 export function ProjectInquiryCTA({ className = "" }: { className?: string }) {
   return (
-    <section className={`grid justify-items-start gap-5 ${className}`} {...pageMotionKey("next")}>
+    <section
+      className={`grid justify-items-start gap-4 border-l-2 border-accent bg-white/[0.02] py-5 pl-6 pr-6 ${className}`}
+      {...pageMotionKey("next")}
+    >
+      <span className={`${READOUT_CLASS} text-accent`}>▪ Open for work · Collaborations</span>
       <p className={PROJECT_HEADING_CLASS}>Got a project like this in mind?</p>
       <button
-        className={`${READOUT_CLASS} pointer-events-auto cursor-pointer border border-dashed border-white/40 px-3.5 py-2 text-ink`}
+        className={`${READOUT_CLASS} pointer-events-auto cursor-pointer border border-accent bg-accent/15 px-4 py-2.5 text-ink transition-colors hover:bg-accent hover:text-void`}
         onClick={openAbout}
         onPointerDown={(e) => pulsePress(e.currentTarget)}
         onPointerEnter={(e) => hoverInvert(e.currentTarget, true)}
@@ -559,8 +568,8 @@ export function NextProjectPreview({
   const clip = getClipAtSlot(nextIdx, 0);
   const style = {
     "--preview": `calc((100% - 120px) / 6 * ${columns} + ${(columns - 1) * 24}px)`,
-    aspectRatio: clip ? `${clip.media.width} / ${clip.media.height}` : "16 / 9",
-  } as React.CSSProperties;
+    ...(clip ? { aspectRatio: `${clip.media.width} / ${clip.media.height}` } : { minHeight: 220 }),
+  } as unknown as React.CSSProperties;
 
   return (
     <button
@@ -574,7 +583,7 @@ export function NextProjectPreview({
       </span>
       <span className={`${PROJECT_HEADING_CLASS} mt-3`}>{PROJECTS[nextIdx].title}</span>
       <span
-        className="relative mt-10 block w-[var(--preview)] overflow-hidden border border-white/10 bg-void max-md:mt-8 max-md:w-full"
+        className="relative mt-8 block w-[var(--preview)] overflow-hidden border border-white/10 bg-void max-md:mt-6 max-md:w-full"
         style={style}
       >
         {clip ? (
@@ -587,11 +596,19 @@ export function NextProjectPreview({
             />
           </span>
         ) : (
-          <span className="absolute inset-0">
-            <FallbackMediaAtmosphere seed={(index + 1) * 11} still={prefersReducedMotion()} />
-            <span className={`${READOUT_CLASS} relative flex h-full items-end justify-between p-5 text-ink-2`}>
-              <span>{PROJECT_COPY[PROJECTS[nextIdx].id].what}</span>
-              <span className="text-accent">Open →</span>
+          <span className="relative block">
+            <span className="pointer-events-none absolute inset-0">
+              <FallbackMediaAtmosphere seed={(index + 1) * 11} still={prefersReducedMotion()} />
+            </span>
+            <span className="relative flex flex-col justify-between gap-4 p-5">
+              <span className="font-body text-[15px] leading-[1.4] font-extralight text-ink">
+                {PROJECT_COPY[PROJECTS[nextIdx].id].headline}
+              </span>
+              <ProjectVisualShowcase projectId={PROJECTS[nextIdx].id} slot={0} />
+              <span className={`${READOUT_CLASS} flex items-center justify-between border-t border-white/10 pt-3 text-ink-2`}>
+                <span>{PROJECT_COPY[PROJECTS[nextIdx].id].what}</span>
+                <span className="text-accent">Open →</span>
+              </span>
             </span>
           </span>
         )}

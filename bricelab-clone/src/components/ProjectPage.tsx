@@ -112,7 +112,7 @@ function MobileProjectLayout(props: {
 const DESKTOP_SLOTS = [
   { ratio: "16:9", still: false },
   { ratio: "16:10", still: true },
-  { ratio: "4:5", still: true },
+  { ratio: "16:10", still: true },
   { ratio: "16:9", still: true },
 ];
 

@@ -115,6 +115,7 @@ import {
   registerProbeHidden,
   revealSurfaceMask,
   sampleCurlNoise,
+  SHADER_UNIFORMS,
   stepPuddleClock,
   WAVE_UNIFORMS,
   zoneNoiseNode,
@@ -233,8 +234,8 @@ const chamberCeilingShader = makeLedShader("chamberCeiling", "Chamber Ceiling Li
   cellSize: 0.085,
   outline: 0.81,
   outlineWidth: 0.038,
-  colorA: "#e6edf5",
-  colorB: "#ff2a3c",
+  colorA: "#ffffff",
+  colorB: "#c8daf0",
   intensity: 5.6,
   variation: 0.25,
   pulseAmount: 0.8,
@@ -246,7 +247,7 @@ const chamberCeilingShader = makeLedShader("chamberCeiling", "Chamber Ceiling Li
   waveSharpness: 2.6,
   vignette: 0.92,
   backing: 0.1,
-  glow: 3.1,
+  glow: 2.6,
 });
 
 const chamberPadShader = makeLedShader("chamberPad", "Chamber Floor Pad", {
@@ -255,9 +256,9 @@ const chamberPadShader = makeLedShader("chamberPad", "Chamber Floor Pad", {
   cellSize: 0.3,
   outline: 1,
   outlineWidth: 0.05,
-  colorA: "#ff3347",
-  colorB: "#6e1c26",
-  intensity: 4.4,
+  colorA: "#6e84a3",
+  colorB: "#253040",
+  intensity: 3.6,
   variation: 0.29,
   pulseAmount: 0.5,
   pulseSpeed: 0.7,
@@ -338,10 +339,10 @@ const BASE_PLINTH_DEFAULTS = {
   wearColor: "#e8edf3",
   wearStrength: 0.95,
   wearRoughness: 0,
-  rimColor: "#ff2a3c",
-  rimStrength: 0.35,
+  rimColor: "#c8d6eb",
+  rimStrength: 0.28,
   rimPower: 1.4,
-  glow: 0.42,
+  glow: 0.35,
 };
 
 function makePlinthShader(id: string, name: string, defaults: Record<string, any>) {
@@ -395,10 +396,10 @@ const chamberCapShader = makePlinthShader("chamberCap", "Chamber Cap", {
   brushStrength: 0.7,
   brushAngle: 0.495,
   detailRoughness: 0.32,
-  rimColor: "#ff2a3c",
-  rimStrength: 0.48,
+  rimColor: "#c8d6eb",
+  rimStrength: 0.35,
   rimPower: 1.15,
-  glow: 0.55,
+  glow: 0.42,
 });
 
 // Shared glass touch intensity & fluid reference fed cleanly by Curtain
@@ -450,12 +451,12 @@ const chamberGlassShader = defineShaderMaterial({
       touchStagger: { kind: "number", min: 0, max: 1, step: 0.01, label: "Touch Stagger" },
     },
     {
-      lineColor: "#d95b69",
-      squareColor: "#ff7a85",
+      lineColor: "#788aa3",
+      squareColor: "#d0e2f7",
       lineOpacity: 2,
       squareOpacity: 1.07,
       fill: 0,
-      fillColor: "#331018",
+      fillColor: "#141d29",
       lineDensity: 0.05,
       lineThickness: 0.001,
       squareDensity: 5.2,
@@ -465,8 +466,8 @@ const chamberGlassShader = defineShaderMaterial({
       scanSharpness: 8.9,
       scanFloor: 0.22,
       scanPeak: 0.58,
-      fresnelColor: "#ff3347",
-      fresnelStrength: 0.24,
+      fresnelColor: "#9eb8d9",
+      fresnelStrength: 0.18,
       fresnelPower: 1.6,
       frameWidth: 0,
       frameOpacity: 0,
@@ -554,7 +555,7 @@ const chamberWireShader = defineShaderMaterial({
       fadeFar: { kind: "number", min: 10, max: 400, step: 1, label: "Fade Far" },
     },
     {
-      lineColor: "#ff5c6c",
+      lineColor: "#b8c8dc",
       lineOpacity: 0.77,
       glow: 0.86,
       sweepAmount: 0.71,
@@ -710,11 +711,11 @@ interface MatterShapeDef {
   source:
     | { kind: "helix"; turns: number; strands: number }
     | { kind: "meridians"; count: number; width: number; poleGap: number }
-    | { kind: "mobiusKnot"; p: number; q: number; tubeRadius: number }
-    | { kind: "soundwave"; bars: number }
-    | { kind: "openBook"; leaves: number }
-    | { kind: "shatterPhone"; shards: number }
-    | { kind: "codeBrackets" }
+    | { kind: "mobiusKnot" }
+    | { kind: "shoroCore" }
+    | { kind: "libraryPin" }
+    | { kind: "brainrotHourglass" }
+    | { kind: "strikesBolt" }
     | { kind: "svg"; url: string; depth: number }
     | { kind: "points"; url: string }
     | { kind: "glb"; url: string };
@@ -724,11 +725,11 @@ interface MatterShapeDef {
 }
 
 const MATTER_SHAPES: MatterShapeDef[] = [
-  { id: "idle", label: "Idle", source: { kind: "mobiusKnot", p: 2, q: 3, tubeRadius: 0.12 }, scale: 1.28, rotation: [0.22, 0.4, 0], shading: { shadow: 1, shadowSoftness: 0.35, shadowFrom: 0.08, grain: 0.55, breathe: 0.35, glints: 0.85 } },
-  { id: "shoro", label: "Shoro AI", source: { kind: "soundwave", bars: 11 }, scale: 1.28, rotation: [0.1, -0.25, 0], shading: { shadow: 1, shadowSoftness: 0.42, shadowFrom: 0.12, grain: 0.68, breathe: 0.32, glints: 0.9 } },
-  { id: "nearestLibrary", label: "Nearest Library", source: { kind: "openBook", leaves: 6 }, scale: 1.32, rotation: [0.36, -0.35, 0], shading: { shadow: 1, shadowSoftness: 0.48, shadowFrom: 0.14, grain: 0.6, breathe: 0.22, glints: 0.85 } },
-  { id: "brainrot", label: "BrainRot", source: { kind: "shatterPhone", shards: 18 }, scale: 1.28, rotation: [0.15, -0.32, -0.08], shading: { shadow: 1, shadowSoftness: 0.46, shadowFrom: 0.16, grain: 0.78, breathe: 0.42, glints: 0.95 } },
-  { id: "strikes", label: "Strikes", source: { kind: "codeBrackets" }, scale: 1.28, rotation: [0.16, -0.28, 0], shading: { shadow: 1, shadowSoftness: 0.5, shadowFrom: 0.15, grain: 0.7, breathe: 0.28, glints: 0.9 } },
+  { id: "idle", label: "Idle", source: { kind: "mobiusKnot" }, scale: 1.32, rotation: [0.22, -0.35, 0], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.28, glints: 1 } },
+  { id: "shoro", label: "Shoro AI", source: { kind: "shoroCore" }, scale: 1.32, rotation: [0.18, -0.22, 0], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.25, glints: 1 } },
+  { id: "nearestLibrary", label: "Nearest Library", source: { kind: "libraryPin" }, scale: 1.34, rotation: [0.22, -0.32, 0], shading: { shadow: 0.32, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.15, breathe: 0.22, glints: 1 } },
+  { id: "brainrot", label: "BrainRot", source: { kind: "brainrotHourglass" }, scale: 1.34, rotation: [0.14, -0.25, -0.14], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.2, breathe: 0.32, glints: 1 } },
+  { id: "strikes", label: "Strikes", source: { kind: "strikesBolt" }, scale: 1.32, rotation: [0.12, -0.24, 0], shading: { shadow: 0.32, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.24, glints: 1 } },
 ];
 
 const CURTAIN_SHOW_DEFAULTS = {
@@ -1015,235 +1016,185 @@ function pairShapePoints(data: { points: Float32Array; normals: Float32Array; he
   return { points, normals, heights: data.heights };
 }
 
-const setParticle = (
-  points: Float32Array,
-  normals: Float32Array,
-  idx: number,
-  x: number,
-  y: number,
-  z: number,
-  nx: number,
-  ny: number,
-  nz: number,
-  phase = Math.random()
-) => {
-  const len = Math.hypot(nx, ny, nz) || 1;
-  points.set([x, y, z, phase], idx * 4);
-  normals.set([nx / len, ny / len, nz / len, 0], idx * 4);
-};
+/** Merge arbitrary Three.js BufferGeometries and sample crisp area-weighted surface points + vertex normals. */
+function sampleSolidParts(parts: THREE.BufferGeometry[], count: number) {
+  const clean = parts.map((g) => {
+    const ni = g.index ? g.toNonIndexed() : g;
+    for (const k of Object.keys(ni.attributes)) {
+      if (k !== "position") ni.deleteAttribute(k);
+    }
+    ni.computeVertexNormals();
+    if (ni !== g) g.dispose();
+    return ni;
+  });
+  const merged = mergeGeometries(clean, false);
+  for (const g of clean) g.dispose();
+  if (!merged) throw new Error("Failed to merge procedural sculpture geometry");
+  merged.computeVertexNormals();
 
-/** Procedural twisted (p,q) torus-knot sculpture with secondary harmonic halo. */
-function sampleMobiusKnotShape(src: { p: number; q: number; tubeRadius: number }, count: number) {
+  const sampler = new MeshSurfaceSampler(new THREE.Mesh(merged)).build();
   const points = new Float32Array(count * 4);
   const normals = new Float32Array(count * 4);
-  const haloCutoff = Math.floor(count * 0.84);
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
   for (let i = 0; i < count; i++) {
-    if (i < haloCutoff) {
-      const t = (i / haloCutoff) * Math.PI * 2 + (Math.random() - 0.5) * 0.04;
-      const rMaj = 0.54 + 0.22 * Math.cos(src.q * t);
-      const cx = rMaj * Math.cos(src.p * t);
-      const cy = 0.34 * Math.sin(src.q * t);
-      const cz = rMaj * Math.sin(src.p * t);
-      const eps = 0.002;
-      const t2 = t + eps;
-      const rMaj2 = 0.54 + 0.22 * Math.cos(src.q * t2);
-      const tx = rMaj2 * Math.cos(src.p * t2) - cx;
-      const ty = 0.34 * Math.sin(src.q * t2) - cy;
-      const tz = rMaj2 * Math.sin(src.p * t2) - cz;
-      const tLen = Math.hypot(tx, ty, tz) || 1;
-      const ux = tx / tLen, uy = ty / tLen, uz = tz / tLen;
-      const ax = Math.abs(uy) < 0.9 ? 0 : 1, ay = Math.abs(uy) < 0.9 ? 1 : 0;
-      let bx = uy * 0 - uz * ay, by = uz * ax - ux * 0, bz = ux * ay - uy * ax;
-      const bLen = Math.hypot(bx, by, bz) || 1;
-      bx /= bLen; by /= bLen; bz /= bLen;
-      const nx0 = by * uz - bz * uy, ny0 = bz * ux - bx * uz, nz0 = bx * uy - by * ux;
-      const ang = Math.random() * Math.PI * 2;
-      const rad = src.tubeRadius * (0.45 + 0.55 * Math.sqrt(Math.random()));
-      const rx = Math.cos(ang) * bx + Math.sin(ang) * nx0;
-      const ry = Math.cos(ang) * by + Math.sin(ang) * ny0;
-      const rz = Math.cos(ang) * bz + Math.sin(ang) * nz0;
-      setParticle(points, normals, i, cx + rx * rad, cy + ry * rad, cz + rz * rad, rx, ry, rz);
-    } else {
-      const a = Math.random() * Math.PI * 2;
-      const ring = (i % 2 === 0 ? 1 : -1) * 0.22;
-      const rad = 0.92 + (Math.random() - 0.5) * 0.04;
-      const x = Math.cos(a) * rad;
-      const z = Math.sin(a) * rad;
-      const y = ring + Math.sin(a * 3) * 0.14 + (Math.random() - 0.5) * 0.03;
-      setParticle(points, normals, i, x, y, z, x, y * 0.5, z);
-    }
+    sampler.sample(p, n);
+    points.set([p.x, p.y, p.z, Math.random()], i * 4);
+    normals.set([n.x, n.y, n.z, 0], i * 4);
   }
+  merged.dispose();
   return { points, normals };
 }
 
-/** Sample a point along a 3D rectangular prism beam between `a` and `b` with half-thickness `r`. */
-function samplePrismBeam(
-  points: Float32Array,
-  normals: Float32Array,
-  idx: number,
-  a: [number, number, number],
-  b: [number, number, number],
-  radius: number,
-  depth = radius
-) {
-  const t = Math.random();
-  const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
-  const len = Math.hypot(dx, dy, dz) || 1;
-  const ux = dx / len, uy = dy / len, uz = dz / len;
-  // Orthogonal frame perpendicular to segment
-  const refZ = Math.abs(uz) < 0.9 ? 1 : 0;
-  const refX = refZ === 0 ? 1 : 0;
-  let px = uy * refZ - uz * 0;
-  let py = uz * refX - ux * refZ;
-  let pz = ux * 0 - uy * refX;
-  const pLen = Math.hypot(px, py, pz) || 1;
-  px /= pLen; py /= pLen; pz /= pLen;
-  const qx = py * uz - pz * uy, qy = pz * ux - px * uz, qz = px * uy - py * ux;
-  const u = (Math.random() - 0.5) * 2 * radius;
-  const v = (Math.random() - 0.5) * 2 * depth;
-  const x = a[0] + dx * t + px * u + qx * v;
-  const y = a[1] + dy * t + py * u + qy * v;
-  const z = a[2] + dz * t + pz * u + qz * v;
-  setParticle(points, normals, idx, x, y, z, px * u + qx * v, py * u + qy * v, pz * u + qz * v);
+/** Idle: Sculpted (2,3) torus-knot ribbon + sleek equatorial halo. */
+function sampleMobiusKnotMesh(count: number) {
+  const knot = new THREE.TorusKnotGeometry(0.42, 0.12, 220, 28, 2, 3);
+  const ring = new THREE.TorusGeometry(0.84, 0.036, 18, 96);
+  ring.rotateX(Math.PI * 0.44);
+  return sampleSolidParts([knot, ring], count);
 }
 
-/** Shoro AI: 3D acoustic voice waveform columns + central AI diamond prism. */
-function sampleSoundwaveShape(src: { bars: number }, count: number) {
-  const points = new Float32Array(count * 4);
-  const normals = new Float32Array(count * 4);
-  const barCut = Math.floor(count * 0.72);
-  const coreCut = Math.floor(count * 0.9);
-  for (let i = 0; i < count; i++) {
-    if (i < barCut) {
-      const b = i % Math.max(3, src.bars);
-      const normX = (b / (src.bars - 1)) * 2 - 1;
-      const x = normX * 0.88;
-      const z = Math.sin(normX * Math.PI) * 0.24;
-      const h = 0.2 + 0.65 * Math.pow(Math.cos(normX * Math.PI * 0.5), 1.2) * (0.55 + 0.45 * Math.abs(Math.cos(b * 1.9)));
-      samplePrismBeam(points, normals, i, [x, -h, z], [x, h, z], 0.038, 0.048);
-    } else if (i < coreCut) {
-      // Top and bottom floating carrier sine ribbons connecting voice bars
-      const side = i % 2 === 0 ? 1 : -1;
-      const u = Math.random() * 2 - 1;
-      const x = u * 0.94;
-      const z = Math.sin(u * Math.PI) * 0.24 + (Math.random() - 0.5) * 0.03;
-      const y = side * (0.38 + 0.34 * Math.cos(u * Math.PI * 1.5)) + (Math.random() - 0.5) * 0.03;
-      setParticle(points, normals, i, x, y, z, 0, side, z * 2);
-    } else {
-      // Halo equatorial voice ring
-      const a = Math.random() * Math.PI * 2;
-      const r = 0.96 + (Math.random() - 0.5) * 0.04;
-      setParticle(points, normals, i, Math.cos(a) * r, (Math.random() - 0.5) * 0.03, Math.sin(a) * r * 0.45, Math.cos(a), 0, Math.sin(a));
-    }
+/** Shoro AI: Sculpted AI Quantum Core — faceted crystal heart, celestial spires, and 3 orbital gyro rings. */
+function sampleShoroCoreMesh(count: number) {
+  const parts: THREE.BufferGeometry[] = [];
+  // Faceted geodesic diamond heart
+  const core = new THREE.OctahedronGeometry(0.28, 0);
+  const inner = new THREE.IcosahedronGeometry(0.22, 0);
+  inner.rotateY(Math.PI * 0.25);
+  parts.push(core, inner);
+
+  // Twin graceful axial crystalline spires top & bottom
+  for (const s of [-1, 1]) {
+    const spire = new THREE.ConeGeometry(0.11, 0.34, 6);
+    if (s < 0) spire.rotateX(Math.PI);
+    spire.translate(0, s * 0.52, 0);
+    parts.push(spire);
   }
-  return { points, normals };
-}
 
-/** Nearest Library: Open 3D sculpted architectural book with fanned curved page wings & study desk grid. */
-function sampleOpenBookShape(src: { leaves: number }, count: number) {
-  const points = new Float32Array(count * 4);
-  const normals = new Float32Array(count * 4);
-  const spineCut = Math.floor(count * 0.14);
-  const wingCut = Math.floor(count * 0.86);
-  const coverCut = Math.floor(count * 0.94);
-  for (let i = 0; i < count; i++) {
-    if (i < spineCut) {
-      // Sharp book spine cradle
-      const z = (Math.random() - 0.5) * 1.15;
-      const x = (Math.random() - 0.5) * 0.08;
-      const y = -0.34 + (Math.random() - 0.5) * 0.03;
-      setParticle(points, normals, i, x, y, z, 0, -1, z * 0.2);
-    } else if (i < wingCut) {
-      // Symmetrical curved left/right page sheets fanning upward
-      const side = i % 2 === 0 ? 1 : -1;
-      const leaf = (i >> 1) % Math.max(2, src.leaves);
-      const leafFrac = leaf / Math.max(1, src.leaves - 1);
-      const u = Math.random(); // 0 at spine -> 1 at outer page edge
-      const v = (Math.random() - 0.5) * 1.12; // along book height/depth
-      const liftAngle = 0.12 + leafFrac * 0.72;
-      const arch = Math.sin(u * Math.PI) * 0.18 * (1 - leafFrac * 0.4);
-      const x = side * (0.04 + u * 0.82 * Math.cos(liftAngle * 0.45));
-      const y = -0.3 + u * Math.sin(liftAngle) * 0.75 + arch + (Math.random() - 0.5) * 0.015;
-      const z = v;
-      setParticle(points, normals, i, x, y, z, -side * 0.25, 1, 0);
-    } else if (i < coverCut) {
-      // Hard cover outer boards anchoring left & right edges
-      const side = i % 2 === 0 ? 1 : -1;
-      samplePrismBeam(points, normals, i, [side * 0.05, -0.34, 0], [side * 0.88, -0.18, 0], 0.025, 0.56);
-    } else {
-      // Floating architectural bookmark ribbon emerging vertically from center spine
-      samplePrismBeam(points, normals, i, [0, -0.28, -0.1], [0.08, 0.72, -0.1], 0.03, 0.015);
-    }
-  }
-  return { points, normals };
-}
-
-/** BrainRot: Vertical 9:16 mobile monolith frame shattering at the top into escaping focus particles. */
-function sampleShatterPhoneShape(src: { shards: number }, count: number) {
-  const points = new Float32Array(count * 4);
-  const normals = new Float32Array(count * 4);
-  const frameCut = Math.floor(count * 0.54);
-  const cardsCut = Math.floor(count * 0.76);
-  const frameEdges: [[number, number, number], [number, number, number]][] = [
-    [[-0.44, -0.82, 0], [0.44, -0.82, 0]], // bottom bezel
-    [[-0.44, -0.82, 0], [-0.44, 0.35, 0]], // left lower rail
-    [[0.44, -0.82, 0], [0.44, 0.48, 0]],   // right rail
-    [[-0.44, 0.78, 0], [0.1, 0.78, 0]],    // broken top-left rail
+  // Three nested sleek gyroscope orbital rings at harmonic angles
+  const ringConfigs: [number, number, number, number, number][] = [
+    [0.54, 0.032, 0.62, 0.38, 0],
+    [0.68, 0.028, -0.58, -0.42, 0.3],
+    [0.82, 0.024, Math.PI * 0.48, 0.14, 0.2],
   ];
-  for (let i = 0; i < count; i++) {
-    if (i < frameCut) {
-      const [a, b] = frameEdges[i % frameEdges.length];
-      samplePrismBeam(points, normals, i, a, b, 0.036, 0.055);
-    } else if (i < cardsCut) {
-      // Feed bars stacked inside screen (doomscroll reel cards)
-      const card = i % 3;
-      const yBase = -0.58 + card * 0.34;
-      samplePrismBeam(points, normals, i, [-0.32, yBase, 0], [0.32, yBase, 0], 0.03, 0.025);
-    } else {
-      // Shattered diagonal shards & spiral focus sparks bursting upward out of top-right break
-      const shard = i % Math.max(4, src.shards);
-      const t = Math.random();
-      const spreadA = (shard / src.shards) * Math.PI * 1.15 - 0.15;
-      const dist = 0.15 + Math.pow(t, 0.85) * 0.72;
-      const x = 0.08 + Math.cos(spreadA) * dist + (Math.random() - 0.5) * 0.05;
-      const y = 0.32 + Math.sin(spreadA) * dist * 0.95 + t * 0.18 + (Math.random() - 0.5) * 0.05;
-      const z = (Math.sin(shard * 2.3) * 0.28) * t + (Math.random() - 0.5) * 0.04;
-      setParticle(points, normals, i, x, y, z, Math.cos(spreadA), Math.sin(spreadA), z * 2);
-    }
+  for (const [r, tube, rx, ry, rz] of ringConfigs) {
+    const ring = new THREE.TorusGeometry(r, tube, 20, 108);
+    ring.rotateX(rx);
+    ring.rotateY(ry);
+    ring.rotateZ(rz);
+    parts.push(ring);
   }
-  return { points, normals };
+  return sampleSolidParts(parts, count);
 }
 
-/** Strikes: Sharp 3D < / > code syntax prisms suspended in space with kinetic outer rails. */
-function sampleCodeBracketsShape(count: number) {
-  const points = new Float32Array(count * 4);
-  const normals = new Float32Array(count * 4);
-  const strokes: [[number, number, number], [number, number, number], number][] = [
-    // Left '<' chevron
-    [[-0.36, 0.44, 0.06], [-0.84, 0, 0], 0.055],
-    [[-0.84, 0, 0], [-0.36, -0.44, -0.06], 0.055],
-    // Center '/' forward slash strike (tall & bold)
-    [[-0.18, -0.68, -0.08], [0.22, 0.68, 0.08], 0.068],
-    // Right '>' chevron
-    [[0.36, 0.44, -0.06], [0.84, 0, 0], 0.055],
-    [[0.84, 0, 0], [0.36, -0.44, 0.06], 0.055],
-  ];
-  const prismCut = Math.floor(count * 0.86);
-  for (let i = 0; i < count; i++) {
-    if (i < prismCut) {
-      const [a, b, rad] = strokes[i % strokes.length];
-      samplePrismBeam(points, normals, i, a, b, rad, 0.065);
-    } else {
-      // Single clean tilted precision orbit ring around < / >
-      const ang = Math.random() * Math.PI * 2;
-      const r = 0.98 + (Math.random() - 0.5) * 0.025;
-      const x = Math.cos(ang) * r;
-      const z = Math.sin(ang) * r;
-      const y = Math.sin(ang + 0.6) * 0.22 + (Math.random() - 0.5) * 0.025;
-      setParticle(points, normals, i, x, y, z, Math.cos(ang), y, Math.sin(ang));
-    }
+/** Nearest Library: Open architectural book with fanned curved pages topped by a floating location pin. */
+function sampleLibraryPinMesh(count: number) {
+  const parts: THREE.BufferGeometry[] = [];
+
+  // Book spine cradle
+  const spine = new THREE.CylinderGeometry(0.06, 0.06, 0.92, 20);
+  spine.rotateX(Math.PI * 0.5);
+  spine.translate(0, -0.44, 0);
+  parts.push(spine);
+
+  // Left and right fanned curved page wings + hard covers
+  for (const side of [-1, 1]) {
+    const cover = new THREE.BoxGeometry(0.68, 0.05, 0.92);
+    cover.translate(side * 0.36, 0, 0);
+    cover.rotateZ(side * 0.22);
+    cover.translate(0, -0.44, 0);
+    parts.push(cover);
+
+    const upperLeaf = new THREE.BoxGeometry(0.62, 0.038, 0.86);
+    upperLeaf.translate(side * 0.33, 0, 0);
+    upperLeaf.rotateZ(side * 0.42);
+    upperLeaf.translate(0, -0.4, 0);
+    parts.push(upperLeaf);
   }
-  return { points, normals };
+
+  // Hovering 3D Location Pin directly above the open pages ("Nearest" + "Library")
+  const pinHead = new THREE.TorusGeometry(0.18, 0.075, 22, 48);
+  pinHead.translate(0, 0.34, 0);
+  const pinCone = new THREE.ConeGeometry(0.2, 0.34, 28);
+  pinCone.rotateX(Math.PI);
+  pinCone.translate(0, 0.07, 0);
+  parts.push(pinHead, pinCone);
+
+  return sampleSolidParts(parts, count);
+}
+
+/** BrainRot: Sculpted 3D Hourglass framed inside a pause focus ring ("Stop Doomscrolling"). */
+function sampleBrainrotHourglassMesh(count: number) {
+  const parts: THREE.BufferGeometry[] = [];
+  const profile: THREE.Vector2[] = [];
+  const steps = 28;
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * 2 - 1; // -1..1
+    const r = 0.085 + 0.33 * Math.pow(Math.abs(t), 1.35);
+    profile.push(new THREE.Vector2(r, t * 0.54));
+  }
+  const glassBody = new THREE.LatheGeometry(profile, 36);
+  parts.push(glassBody);
+
+  // Top & bottom beveled end-caps + 4 frame pillars
+  for (const s of [-1, 1]) {
+    const cap = new THREE.CylinderGeometry(0.48, 0.48, 0.07, 32);
+    cap.translate(0, s * 0.56, 0);
+    parts.push(cap);
+  }
+  for (let k = 0; k < 4; k++) {
+    const ang = (k / 4) * Math.PI * 2 + Math.PI * 0.25;
+    const rod = new THREE.CylinderGeometry(0.032, 0.032, 1.12, 14);
+    rod.translate(Math.cos(ang) * 0.43, 0, Math.sin(ang) * 0.43);
+    parts.push(rod);
+  }
+
+  // Tilted focus interruption halo ring
+  const halo = new THREE.TorusGeometry(0.68, 0.038, 18, 84);
+  halo.rotateX(0.55);
+  parts.push(halo);
+
+  return sampleSolidParts(parts, count);
+}
+
+/** Strikes (Coder Army): Bold beveled 3D Lightning Bolt framed inside sculpted < > Code Brackets. */
+function sampleStrikesBoltMesh(count: number) {
+  const parts: THREE.BufferGeometry[] = [];
+
+  // Crisp beveled lightning bolt silhouette in XY plane
+  const boltShape = new THREE.Shape();
+  boltShape.moveTo(0.08, 0.72);
+  boltShape.lineTo(-0.28, 0.04);
+  boltShape.lineTo(0.02, 0.04);
+  boltShape.lineTo(-0.14, -0.72);
+  boltShape.lineTo(0.32, -0.02);
+  boltShape.lineTo(0.02, -0.02);
+  boltShape.closePath();
+
+  const bolt = new THREE.ExtrudeGeometry(boltShape, {
+    depth: 0.14,
+    bevelEnabled: true,
+    bevelThickness: 0.035,
+    bevelSize: 0.03,
+    bevelSegments: 2,
+  });
+  bolt.translate(0, 0, -0.07);
+  parts.push(bolt);
+
+  // Left '<' and Right '>' 3D Code Brackets framing the bolt
+  for (const side of [-1, 1]) {
+    const topArm = new THREE.BoxGeometry(0.38, 0.085, 0.12);
+    topArm.rotateZ(side * -0.72);
+    topArm.translate(side * 0.62, 0.16, 0);
+
+    const botArm = new THREE.BoxGeometry(0.38, 0.085, 0.12);
+    botArm.rotateZ(side * 0.72);
+    botArm.translate(side * 0.62, -0.16, 0);
+
+    parts.push(topArm, botArm);
+  }
+
+  return sampleSolidParts(parts, count);
 }
 
 const shapeCache = new Map<string, Promise<{ points: Float32Array; normals: Float32Array; heights: Float32Array }>>();
@@ -1256,11 +1207,11 @@ function loadCurtainShape(idx: number, count: number, pairing: number) {
       let raw: { points: Float32Array; normals: Float32Array; shade?: Float32Array };
       if (def.source.kind === "helix") raw = sampleHelixShape(def.source, count);
       else if (def.source.kind === "meridians") raw = sampleMeridiansShape(def.source, count);
-      else if (def.source.kind === "mobiusKnot") raw = sampleMobiusKnotShape(def.source, count);
-      else if (def.source.kind === "soundwave") raw = sampleSoundwaveShape(def.source, count);
-      else if (def.source.kind === "openBook") raw = sampleOpenBookShape(def.source, count);
-      else if (def.source.kind === "shatterPhone") raw = sampleShatterPhoneShape(def.source, count);
-      else if (def.source.kind === "codeBrackets") raw = sampleCodeBracketsShape(count);
+      else if (def.source.kind === "mobiusKnot") raw = sampleMobiusKnotMesh(count);
+      else if (def.source.kind === "shoroCore") raw = sampleShoroCoreMesh(count);
+      else if (def.source.kind === "libraryPin") raw = sampleLibraryPinMesh(count);
+      else if (def.source.kind === "brainrotHourglass") raw = sampleBrainrotHourglassMesh(count);
+      else if (def.source.kind === "strikesBolt") raw = sampleStrikesBoltMesh(count);
       else if (def.source.kind === "points") {
         const res = await warmup.track(loadPointsCloud(def.source.url, count));
         raw = { points: res.points, normals: res.normals, shade: res.shade };
@@ -1292,21 +1243,21 @@ const FLUID_NX = 96;
 const FLUID_NY = 128;
 
 const CURTAIN_DEFAULTS = {
-  color: "#d93646",
-  headColor: "#ffd8dc",
-  opacity: 0.16,
-  glow: 2.0,
+  color: "#EBECFF",
+  headColor: "#FFFFFF",
+  opacity: 0.2,
+  glow: 3.6,
   width: 0.006,
   minPixels: 2.8,
   minLength: 0.006,
   stretch: 0.012,
   tail: 0.05,
-  headFlash: 2.0,
+  headFlash: 2.5,
   flashLength: 0.5,
   strandVariation: 0.8,
   dropVariation: 0.22,
-  density: 0.65,
-  splashFlash: 6.5,
+  density: 0.7,
+  splashFlash: 7.5,
   fadeTop: 0.05,
   fadeBottom: 0.6,
   fallSpeed: 0.8,
@@ -1322,47 +1273,47 @@ const CURTAIN_DEFAULTS = {
   splashUp: 3,
   splashLife: 1.2,
   impactDecay: 3,
-  particleSize: 0.042,
-  sizeVariation: 0.25,
-  lightColor: "#8c96a8",
-  darkColor: "#060408",
-  fastColor: "#ff2638",
+  particleSize: 0.056,
+  sizeVariation: 0.28,
+  lightColor: "#E8EFFB",
+  darkColor: "#161E2B",
+  fastColor: "#ff1c30",
   matterOpacity: 1,
-  matterGlow: 0.08,
-  wrap: 0.05,
-  sphereShading: 0.6,
-  topColor: "#e6cdd0",
-  topIntensity: 0.68,
-  rainFill: 0.08,
-  bounce: 0.08,
-  warmColor: "#ff2638",
-  warmIntensity: 0.38,
+  matterGlow: 0.16,
+  wrap: 0.18,
+  sphereShading: 0.56,
+  topColor: "#FFFFFF",
+  topIntensity: 1.26,
+  rainFill: 0.16,
+  bounce: 0.14,
+  warmColor: "#FFE6DE",
+  warmIntensity: 0.45,
   warmAzimuth: 0.615,
   warmElevation: -14,
-  coolColor: "#9c4e5b",
-  coolIntensity: 0.1,
+  coolColor: "#B8CCE8",
+  coolIntensity: 0.18,
   coolAzimuth: 0.83,
   coolElevation: -12,
-  impactGlow: 0.35,
+  impactGlow: 0,
   sparkle: 0.2,
-  fastMin: 3,
-  fastMax: 7,
-  fastVariation: 0.7,
-  fastShading: 0.8,
-  blurFade: 0.5,
-  contrast: 1.45,
-  facingShade: 0.7,
-  heightShade: 0.4,
+  fastMin: 2.2,
+  fastMax: 5.5,
+  fastVariation: 0.65,
+  fastShading: 0.12,
+  blurFade: 0.35,
+  contrast: 1.24,
+  facingShade: 0.52,
+  heightShade: 0.2,
   grain: 0.1,
   grainLight: 0.8,
   solidGrains: false,
-  flightShade: 0.6,
+  flightShade: 0.45,
   flightScale: 0.8,
-  flightCover: 0.5,
-  flightEdge: 0.5,
+  flightCover: 0.55,
+  flightEdge: 0.45,
   flightHot: 1,
-  idleGlint: 1,
-  idleGlintFrom: 0.22,
+  idleGlint: 0.85,
+  idleGlintFrom: 0.24,
   formSize: 6.5,
   formHeight: 5.4,
   facing: 0.125,
@@ -1411,8 +1362,8 @@ const CURTAIN_DEFAULTS = {
   floorBand: 0.8,
   mistDecay: 0.5,
   mistRise: 0.25,
-  mistIntensity: 0.12,
-  mistColor: "#a84454",
+  mistIntensity: 0.32,
+  mistColor: "#b84d5e",
   mistRainTint: 0,
   mistBreakup: 0.7,
   mistScale: 0.9,
@@ -1899,15 +1850,29 @@ function createCurtainSystem(u: Record<string, any>, rainCount: number, formCoun
       .mul(u.idleGlint)
       .mul(flight.oneMinus());
 
+    const pPlane = vec2(dot(pPos.xz, drive.right).add(drive.size.x.mul(0.5)), pPos.y.sub(layout.bottom));
+    const hoverDist = length(pPlane.sub(drive.pointer));
+    const hoverProx = smoothstep(1.45, 0.12, hoverDist);
+    const flowReact = clamp(length(flowAt(pPos.xyz, layout.bottom)).mul(0.5), 0, 1);
+    const scrollMorphRed = smoothstep(0.05, 0.35, flight).mul(mix(float(0.6), float(1), flMask));
+
+    // Live MCP / AI Agent shader modes selectable from the HUD switcher
+    const mMode = SHADER_UNIFORMS.modeMix;
+    const mcpPacket = pow(sin(tgt.y.mul(16).sub(time.mul(3.6)).add(flNoise.mul(2.8))).mul(0.5).add(0.5), 14);
+    const agentSlice = pow(sin(tgt.y.mul(12).add(tgt.x.mul(9)).sub(time.mul(3.2))).mul(0.5).add(0.5), 18);
+    const fluxCore = pow(sin(length(tgt.xyz).mul(14).sub(time.mul(3.4))).mul(0.5).add(0.5), 10);
+    const shaderPulseRed = mMode.y.mul(mcpPacket.mul(0.95)).add(mMode.z.mul(agentSlice.mul(1.05))).add(mMode.w.mul(fluxCore.mul(0.9)));
+
+    const eventRed = clamp(max(max(max(fast, scrollMorphRed), shaderPulseRed), max(idleGlint, max(hoverProx, flowReact))), 0, 1);
+
     const cellC = clamp(floor(vec2(tgt.x, tgt.z).add(0.5).mul(48)), 0, 47);
     const imp = min(impacts.element(int(cellC.y.mul(48).add(cellC.x))), 1);
     const tw = step(hash(float(i).add(floor(time.mul(12)).mul(7919))), u.sparkle);
-    const veinWave = pow(sin(tgt.y.mul(9).sub(time.mul(2.6)).add(flNoise.mul(3.5))).mul(0.5).add(0.5), 7);
-    const crimsonVein = vec3(1.0, 0.14, 0.22).mul(veinWave).mul(0.2).mul(occ.oneMinus());
-    const wet = u.color.rgb.mul(u.impactGlow).mul(imp).mul(occ.oneMinus().mul(smoothstep(0, 0.6, worldN.y))).mul(tw.mul(grainGlint.y).add(0.06)).add(crimsonVein);
+    const redEventGlow = vec3(0.95, 0.08, 0.16).mul(eventRed).mul(0.28);
+    const wet = u.color.rgb.mul(u.impactGlow).mul(imp).mul(occ.oneMinus().mul(smoothstep(0, 0.6, worldN.y))).mul(tw.mul(grainGlint.y).add(0.06)).add(redEventGlow);
 
     grainBufA.element(i).assign(vec4(topL.mul(shade), size));
-    grainBufB.element(i).assign(vec4(skyFill.add(warmL).add(coolL).add(bounceL).mul(shade), max(fast, idleGlint)));
+    grainBufB.element(i).assign(vec4(skyFill.add(warmL).add(coolL).add(bounceL).mul(shade), eventRed));
     grainBufC.element(i).assign(vec4(wet, mix(float(1), flMask, u.flightShade.mul(flight))));
   })().compute(Math.max(1, formCount));
 
@@ -1998,9 +1963,9 @@ function createCurtainSystem(u: Record<string, any>, rainCount: number, formCoun
       const rawL = gLightA.mul(upDot).add(gLightB.mul(zDot));
       const luma = max(luminance(rawL), 1e-4);
       const gradedL = rawL.mul(pow(luma.div(0.5), u.contrast.sub(1)));
-      const base = u.darkColor.rgb.add(u.lightColor.rgb.mul(gradedL)).add(gWet);
+      const base = u.darkColor.rgb.add(u.lightColor.rgb.mul(gradedL));
       const fastTint = u.fastColor.rgb.mul(mix(float(1), min(luminance(gradedL).mul(1.5), 1), u.fastShading));
-      const finalCol = clamp(mix(base, fastTint, gFast.mul(gFast)), 0, 1);
+      const finalCol = clamp(mix(base, fastTint, clamp(gFast, 0, 1)), 0, 1);
       const al = grainAlpha.mul(mix(float(1), u.blurFade.oneMinus(), gFast));
       return vec4(u.solidGrains.select(finalCol, mix(vec3(1), finalCol, al)).mul(gFlightMask), al);
     })();
