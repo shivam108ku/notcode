@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <!-- The ceiling's LED array (Chamber.lights): 5 x 5 dots at rest, a few lit as the pulse passes. -->
   <style>
-    .a { fill: #cfe4f7 }
-    .b { fill: #798da4 }
+    .a { fill: #ff2a3c }
+    .b { fill: #d2dce8 }
     @media (prefers-color-scheme: light) {
-      .a { fill: #1f3348 }
-      .b { fill: #6b7f96 }
+      .a { fill: #e01b2d }
+      .b { fill: #313d4f }
     }
   </style>
   <path class="b" opacity=".4" d="M1 1h2v2H1zM4 1h2v2H4zM7 1h2v2H7zM10 1h2v2h-2zM13 1h2v2h-2zM1 13h2v2H1zM4 13h2v2H4zM7 13h2v2H7zM10 13h2v2h-2zM13 13h2v2h-2zM1 4h2v2H1zM1 7h2v2H1zM1 10h2v2H1zM13 4h2v2h-2zM13 7h2v2h-2zM13 10h2v2h-2z"/>

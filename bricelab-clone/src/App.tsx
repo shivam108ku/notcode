@@ -1,7 +1,7 @@
 import { lazy, Suspense, startTransition, StrictMode, useCallback, useEffect, useMemo, useState } from "react";
 import { createRootRoute, createRoute, createRouter, Outlet, redirect, RouterProvider, useLocation, useNavigate } from "@tanstack/react-router";
 import { createGripChannel } from "./motion/ui";
-import { preloadAllProjectsMedia, PROJECTS, SITE_OWNER } from "./data/projects";
+import { preloadAllProjectsMedia, ABOUT_COPY, PROJECT_COPY, PROJECTS, SITE_OWNER } from "./data/projects";
 import {
   applyRouteTarget,
   registerRouteSync,
@@ -27,8 +27,18 @@ function parsePathname(pathname: string): RouteTarget | null {
 }
 
 function getPageTitle(target: RouteTarget): string {
-  if (target.kind === "home") return `${SITE_OWNER} - Interactive 3D Experiences`;
-  return `${target.kind === "about" ? "About" : PROJECTS[target.index].title} - ${SITE_OWNER}`;
+  if (target.kind === "home") return `${SITE_OWNER} — Full Stack, AI & 3D Web`;
+  if (target.kind === "about") return `About ${SITE_OWNER} — Full Stack & AI Engineer`;
+  return `${PROJECTS[target.index].title} — ${SITE_OWNER}`;
+}
+
+function getPageDescription(target: RouteTarget): string {
+  if (target.kind === "about") return ABOUT_COPY.intro;
+  if (target.kind === "project") {
+    const p = PROJECTS[target.index];
+    return `${p.title} by ${SITE_OWNER}: ${PROJECT_COPY[p.id].line}`;
+  }
+  return `${SITE_OWNER} — Full Stack & AI Engineer building MCP AI agents, Agentic RAG at Shoro AI, Nearest Library SaaS, BrainRot, and Coder Army Strikes.`;
 }
 
 function ExperienceShell() {
@@ -76,7 +86,15 @@ function ExperienceShell() {
   }, [showHomeUi, target, ready]);
 
   useEffect(() => {
-    if (target !== null) document.title = getPageTitle(target);
+    if (target === null) return;
+    const title = getPageTitle(target);
+    const desc = getPageDescription(target);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", desc);
   }, [target]);
 
   return (
