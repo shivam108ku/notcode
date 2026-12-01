@@ -52,13 +52,13 @@ export const PROJECTS: ProjectMeta[] = [
 
 export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
   shoro: {
-    headline: "MCP tool-calling AI agents & sub-3s Agentic RAG at Shoro AI.",
-    line: "Current Full Stack AI engineering work at Shoro AI — architecting Model Context Protocol (MCP) agent servers, autonomous tool-calling pipelines, Agentic RAG (LangChain, Pinecone, OpenAI), Mem0 memory, and a REST + GraphQL Apollo mesh on Next.js 15 & Cloudflare Workers.",
+    headline: "MCP AI agents & sub-3s Agentic RAG at Shoro AI.",
+    line: "MCP tool-calling agent workflows, sub-3s Agentic RAG & Next.js 15 edge platform on Cloudflare Workers.",
     highlights: [
-      "Architecting Model Context Protocol (MCP) servers & multi-agent AI workflows enabling autonomous tool calling, dynamic context retrieval, and adaptive study coaching.",
-      "Engineered an Agentic RAG pipeline with LangChain, Pinecone vector DB, and OpenAI embeddings with LLM query rewriting, cutting response times to sub-3s.",
-      "Built a conversational AI tutor featuring a Mem0 persistent memory layer, real-time streaming responses, and adaptive quizzes driven by learner telemetry.",
-      "Designed a dual API architecture (REST + GraphQL via Apollo Server) with a shared service layer, Clerk Auth, Redux Toolkit, and 50K+ localized routes on Cloudflare Workers.",
+      "MCP AI Agents — Multi-step tool calling, context retrieval & adaptive study coaching.",
+      "Sub-3s Agentic RAG — LangChain, Pinecone & OpenAI query rewriting pipeline.",
+      "Mem0 AI Tutor — Persistent memory layer powering real-time streaming adaptive quizzes.",
+      "Dual API Edge — REST + Apollo GraphQL (20+ resolvers) across 50K+ localized routes.",
     ],
     tags: ["MCP & AI Agents", "Agentic RAG", "Next.js 15 · Workers", "GraphQL · Mem0"],
     captions: ["MCP Multi-Agent Runtime", "Sub-3s Agentic RAG Mesh", "Mem0 Adaptive AI Tutor", "Dual REST + GraphQL Edge"],
@@ -69,13 +69,13 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     live: "https://www.shoro.ai/us",
   },
   "nearest-library": {
-    headline: "Multi-tenant SaaS & live seat-map engine powering real study spaces.",
-    line: "Founded and shipped a production mobile SaaS on Google Play Store & web (nearestlibrary.in) with React Native, Expo, Node.js, Express, MongoDB, Firebase FCM, Redis caching, and Gemini AI — onboarding 10+ paying libraries.",
+    headline: "Multi-tenant SaaS & live seat-map engine for real study spaces.",
+    line: "Live Play Store SaaS built with React Native, Expo, Node.js, MongoDB, Redis & Gemini AI for 10+ libraries.",
     highlights: [
-      "Founded and shipped a production SaaS app on Google Play Store & nearestlibrary.in onboarding 10+ libraries and generating active paid subscriptions.",
-      "Architected a multi-tenant Super Admin console for library owners to manage seat allocations, student registrations, fee records, and attendance.",
-      "Engineered an interactive seat-map engine with live grid/list availability and one-tap bookings wired to Firebase FCM and Twilio SMS alerts.",
-      "Built a zero-update Remote Festival Animation System with Rive vectors on Firebase Hosting, JWT + Expo SecureStore, Redis caching, and Gemini AI.",
+      "Live Production SaaS — Shipped on Google Play & web; 10+ paying libraries onboarded.",
+      "Multi-Tenant Admin — Role console for seat allocations, fees, registrations & attendance.",
+      "Real-Time Seat Engine — One-tap grid booking backed by Firebase FCM & Twilio SMS alerts.",
+      "OTA Rive System — Zero-rebuild festival banners via Firebase Hosting, Redis & Gemini AI.",
     ],
     tags: ["Own Startup", "React Native · Expo", "Multi-Tenant SaaS", "Play Store"],
     captions: ["Interactive Seat-Map Engine", "Multi-Tenant Super Admin", "OTA Rive Festival System", "JWT + Redis + Gemini Core"],
@@ -86,13 +86,13 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     live: "https://www.nearestlibrary.in/",
   },
   brainrot: {
-    headline: "Stop doomscrolling with a live short-video swipe counter & habit meter.",
-    line: "Published on Google Play Store (com.shivam.brainrot), BrainRot monitors mindless Instagram Reels, YouTube Shorts, TikTok, and Spotlight swipes in real time with smart daily caps and focus streaks.",
+    headline: "Stop doomscrolling with a live swipe counter & habit meter.",
+    line: "Android app on Google Play (com.shivam.brainrot) tracking Reels, Shorts & TikTok swipes in real time.",
     highlights: [
-      "Live Reel & Shorts counter automatically tracks every short-form video swipe across Instagram Reels, YouTube Shorts, TikTok, and Snapchat Spotlight.",
-      "Visualizes daily focus drain through a real-time Brainrot meter and live swipe tracker.",
-      "Custom daily limits & smart alerts issue gentle nudges or hard stops before endless scrolling takes over.",
-      "Daily, weekly, and monthly consumption analytics and streaks help build intentional digital habits.",
+      "Live Swipe Tracker — Counts Instagram Reels, YT Shorts, TikTok & Spotlight swipes live.",
+      "Brainrot Drain Meter — Real-time focus gauge visualizing passive scroll fatigue.",
+      "Smart Daily Caps — Custom limits with auto cooldown alerts before endless scroll loops.",
+      "Focus Habit Streaks — Daily, weekly & monthly screen analytics to reclaim deep focus.",
     ],
     tags: ["Google Play", "Android", "Habit Tracker", "Digital Wellbeing"],
     captions: ["Live Swipe Counter", "Real-Time Brainrot Meter", "Daily Caps & Smart Alerts", "Focus Analytics & Streaks"],
@@ -103,13 +103,13 @@ export const PROJECT_COPY: Record<ProjectMeta["id"], ProjectDetailCopy> = {
     live: "https://play.google.com/store/apps/details?id=com.shivam.brainrot",
   },
   strikes: {
-    headline: "High-concurrency learning portal, batched Judge0 engine & low-latency video.",
-    line: "Built at Coder Army with React.js, Node.js, Docker, TP Stream API, and multi-layer caching — serving 5,000+ learners, 800+ concurrent video streams, and 60% lower Judge0 execution cost.",
+    headline: "High-concurrency EdTech portal, batched Judge0 & live video.",
+    line: "Built at Coder Army with React.js, Node.js, Docker & TP Stream API for 5,000+ learners.",
     highlights: [
-      "Led frontend and backend architecture for Strikes using React.js and Node.js, boosting user engagement by 70% and onboarding 800+ active learners.",
-      "Optimized Judge0 API execution with test-case batching, cutting token consumption by 60% and reducing platform operating overhead.",
-      "Architected a scalable microservices backend integrating TP Stream API for low-latency video streaming supporting 800+ concurrent active users.",
-      "Revamped the core portal with Docker containerization and multi-layer caching, delivering 50% overall performance gain and 40% faster page loads for 5,000+ users.",
+      "+70% Engagement — Led React.js & Node.js platform build onboarding 800+ active learners.",
+      "-60% Judge0 Cost — Batched test-case execution cutting API token consumption.",
+      "800+ Live Streams — Microservices backend integrating TP Stream API for low-latency video.",
+      "5,000+ Learners — Docker + multi-layer caching delivering 40% faster page loads.",
     ],
     tags: ["React.js · Node.js", "Microservices", "Judge0 · Docker", "5,000+ Users"],
     captions: ["Strikes Learning Platform", "Batched Judge0 Runner", "TP Stream Microservices", "Docker + Multi-Layer Cache"],
@@ -162,10 +162,10 @@ export const RESUME_PROJECTS = [
 export const ABOUT_COPY = {
   headline: "Shipping full-stack AI systems, mobile SaaS & 3D web.",
   intro:
-    "Full Stack Engineer from Varanasi, India building sub-3s Agentic RAG systems, multi-tenant mobile startups, and real-time WebGPU experiences.",
+    "Full Stack & AI Engineer (Varanasi, India) building MCP agents, sub-3s RAG, mobile SaaS & 3D web.",
   bio: [
-    "I'm Shivam Kumar, a Full Stack Engineer & MCA candidate at Dr. A.P.J. Abdul Kalam Technical University (AKTU, 80%). I architect production systems spanning Next.js 15, Cloudflare Workers, GraphQL/REST microservices, Agentic RAG pipelines, and React Native apps.",
-    "Currently building AI exam-prep at Shoro AI, scaling Strikes at Coder Army, and growing Nearest Library & BrainRot on the Google Play Store.",
+    "Full Stack & AI Engineer (MCA, AKTU · 80%) specializing in MCP agent workflows, Agentic RAG, React Native SaaS, and real-time WebGPU.",
+    "Building MCP + AI agents at Shoro AI, scaling Strikes at Coder Army, and shipping Nearest Library & BrainRot on Google Play.",
   ],
   availability: "Available for Full Stack & AI Engineering roles",
   email: "shivam108ku@gmail.com",

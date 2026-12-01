@@ -796,7 +796,9 @@ export function HomeOverlay({
         </div>
 
         <span
-          className="col-span-3 col-start-9 w-[31ch] text-ink-3 max-xl:w-[20ch] max-md:hidden"
+          className={`col-span-3 col-start-9 w-[31ch] text-ink-3 transition-opacity duration-300 max-xl:w-[20ch] max-md:hidden ${
+            isOpen ? "opacity-0" : "opacity-100"
+          }`}
           {...homeKey("hint")}
         >
           Full Stack · AI · Real-Time 3D

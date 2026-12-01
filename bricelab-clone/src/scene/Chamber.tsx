@@ -726,7 +726,7 @@ interface MatterShapeDef {
 
 const MATTER_SHAPES: MatterShapeDef[] = [
   { id: "idle", label: "Idle", source: { kind: "mobiusKnot" }, scale: 1.32, rotation: [0.22, -0.35, 0], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.28, glints: 1 } },
-  { id: "shoro", label: "Shoro AI", source: { kind: "shoroCore" }, scale: 1.32, rotation: [0.18, -0.22, 0], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.25, glints: 1 } },
+  { id: "shoro", label: "Shoro AI", source: { kind: "shoroCore" }, scale: 1.3, rotation: [0.18, -0.22, 0.12], shading: { shadow: 0.72, shadowSoftness: 0.55, shadowFrom: 0.08, grain: 0.35, breathe: 0.25, glints: 1 } },
   { id: "nearestLibrary", label: "Nearest Library", source: { kind: "libraryPin" }, scale: 1.34, rotation: [0.22, -0.32, 0], shading: { shadow: 0.32, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.15, breathe: 0.22, glints: 1 } },
   { id: "brainrot", label: "BrainRot", source: { kind: "brainrotHourglass" }, scale: 1.34, rotation: [0.14, -0.25, -0.14], shading: { shadow: 0.35, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.2, breathe: 0.32, glints: 1 } },
   { id: "strikes", label: "Strikes", source: { kind: "strikesBolt" }, scale: 1.32, rotation: [0.12, -0.24, 0], shading: { shadow: 0.32, shadowSoftness: 0.72, shadowFrom: 0.18, grain: 0.18, breathe: 0.24, glints: 1 } },
@@ -1054,36 +1054,23 @@ function sampleMobiusKnotMesh(count: number) {
   return sampleSolidParts([knot, ring], count);
 }
 
-/** Shoro AI: Sculpted AI Quantum Core — faceted crystal heart, celestial spires, and 3 orbital gyro rings. */
+/** Shoro AI: Sculpted braided Neural Knot + ultra-fine equatorial horizon ring (high-contrast chisel grain). */
 function sampleShoroCoreMesh(count: number) {
   const parts: THREE.BufferGeometry[] = [];
-  // Faceted geodesic diamond heart
-  const core = new THREE.OctahedronGeometry(0.28, 0);
-  const inner = new THREE.IcosahedronGeometry(0.22, 0);
-  inner.rotateY(Math.PI * 0.25);
-  parts.push(core, inner);
+  // Sleek parametric trefoil neural knot (fluid sculptural curves, crisp lighting crevices)
+  const knot = new THREE.TorusKnotGeometry(0.42, 0.088, 280, 36, 2, 3);
+  knot.rotateX(0.35);
+  parts.push(knot);
 
-  // Twin graceful axial crystalline spires top & bottom
-  for (const s of [-1, 1]) {
-    const spire = new THREE.ConeGeometry(0.11, 0.34, 6);
-    if (s < 0) spire.rotateX(Math.PI);
-    spire.translate(0, s * 0.52, 0);
-    parts.push(spire);
-  }
+  // Subtle central diamond core nestled cleanly inside the knot
+  const core = new THREE.OctahedronGeometry(0.17, 0);
+  parts.push(core);
 
-  // Three nested sleek gyroscope orbital rings at harmonic angles
-  const ringConfigs: [number, number, number, number, number][] = [
-    [0.54, 0.032, 0.62, 0.38, 0],
-    [0.68, 0.028, -0.58, -0.42, 0.3],
-    [0.82, 0.024, Math.PI * 0.48, 0.14, 0.2],
-  ];
-  for (const [r, tube, rx, ry, rz] of ringConfigs) {
-    const ring = new THREE.TorusGeometry(r, tube, 20, 108);
-    ring.rotateX(rx);
-    ring.rotateY(ry);
-    ring.rotateZ(rz);
-    parts.push(ring);
-  }
+  // Razor-thin precision orbital ring framing the knot without bulk
+  const halo = new THREE.TorusGeometry(0.84, 0.016, 16, 128);
+  halo.rotateX(Math.PI * 0.44);
+  parts.push(halo);
+
   return sampleSolidParts(parts, count);
 }
 
@@ -1273,25 +1260,25 @@ const CURTAIN_DEFAULTS = {
   splashUp: 3,
   splashLife: 1.2,
   impactDecay: 3,
-  particleSize: 0.056,
+  particleSize: 0.038,
   sizeVariation: 0.28,
   lightColor: "#E8EFFB",
-  darkColor: "#161E2B",
+  darkColor: "#0A0E14",
   fastColor: "#ff1c30",
   matterOpacity: 1,
-  matterGlow: 0.16,
-  wrap: 0.18,
-  sphereShading: 0.56,
+  matterGlow: 0.1,
+  wrap: 0.04,
+  sphereShading: 0.58,
   topColor: "#FFFFFF",
-  topIntensity: 1.26,
-  rainFill: 0.16,
-  bounce: 0.14,
-  warmColor: "#FFE6DE",
-  warmIntensity: 0.45,
+  topIntensity: 1.38,
+  rainFill: 0.07,
+  bounce: 0.06,
+  warmColor: "#FFE2D8",
+  warmIntensity: 0.52,
   warmAzimuth: 0.615,
   warmElevation: -14,
-  coolColor: "#B8CCE8",
-  coolIntensity: 0.18,
+  coolColor: "#A9C0E4",
+  coolIntensity: 0.14,
   coolAzimuth: 0.83,
   coolElevation: -12,
   impactGlow: 0,
@@ -1301,9 +1288,9 @@ const CURTAIN_DEFAULTS = {
   fastVariation: 0.65,
   fastShading: 0.12,
   blurFade: 0.35,
-  contrast: 1.24,
-  facingShade: 0.52,
-  heightShade: 0.2,
+  contrast: 1.46,
+  facingShade: 0.72,
+  heightShade: 0.32,
   grain: 0.1,
   grainLight: 0.8,
   solidGrains: false,

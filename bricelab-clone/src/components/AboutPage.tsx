@@ -3,7 +3,6 @@ import {
   ABOUT_COPY,
   EXPERIENCE_ITEMS,
   READOUT_CLASS,
-  RESUME_PROJECTS,
   TEXT_TRIM_CLASS,
 } from "../data/projects";
 import { animate, EASE, prefersReducedMotion, stagger } from "../motion/ui";
@@ -143,6 +142,27 @@ function useScrollRevealChildren() {
   return ref;
 }
 
+function CrispBulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-2">
+      {items.map((b) => {
+        const sep = b.indexOf(" — ");
+        const lead = sep >= 0 ? b.slice(0, sep) : "";
+        const body = sep >= 0 ? b.slice(sep + 3) : b;
+        return (
+          <li key={b} className={`${PROJECT_BODY_CLASS} flex gap-2.5 text-ink-2`}>
+            <span className="shrink-0 text-accent">▪</span>
+            <span>
+              {lead && <strong className="font-normal text-ink">{lead} — </strong>}
+              {body}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function AboutPage(props: { index: number; leaving: boolean; onGone: () => void }) {
   const about = aboutViewControls.use();
   const bioRef = useScrollRevealChildren();
@@ -223,48 +243,7 @@ export function AboutPage(props: { index: number; leaving: boolean; onGone: () =
                     {exp.period} · {exp.location}
                   </span>
                 </div>
-                <ul className="grid gap-2">
-                  {exp.bullets.map((b) => (
-                    <li key={b} className={`${PROJECT_BODY_CLASS} flex gap-2 text-ink-2`}>
-                      <span className="text-accent">▪</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid w-full gap-6 border-t border-white/10 pt-8">
-            <span className={`${READOUT_CLASS} text-accent`}>[ Shipped Products & Startup ]</span>
-            {RESUME_PROJECTS.map((proj) => (
-              <div key={proj.title} className="grid gap-3 border-l border-white/20 pl-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-[22px] leading-tight font-extralight text-ink">
-                    {proj.url ? (
-                      <a
-                        className="underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
-                        href={proj.url}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {proj.title} ↗
-                      </a>
-                    ) : (
-                      proj.title
-                    )}
-                  </h2>
-                  <span className={`${READOUT_CLASS} text-ink-3`}>{proj.period}</span>
-                </div>
-                <span className={`${READOUT_CLASS} text-ink-3`}>{proj.stack}</span>
-                <ul className="grid gap-2">
-                  {proj.bullets.map((b) => (
-                    <li key={b} className={`${PROJECT_BODY_CLASS} flex gap-2 text-ink-2`}>
-                      <span className="text-accent">▪</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                <CrispBulletList items={exp.bullets.slice(0, 2)} />
               </div>
             ))}
           </div>

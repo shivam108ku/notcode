@@ -33,6 +33,7 @@ import { revealTrack } from "../state/controls";
 import { quality } from "../state/quality";
 import {
   aboutPointScan,
+  atriumWorldBox,
   createEdgeOverlayGeometry,
   edgeOverlayMaterialBase,
   fogTransmittance,
@@ -42,6 +43,7 @@ import {
   SHADER_UNIFORMS,
   TRAIL_UNIFORMS,
   trailPointBoost,
+  treeWorldBox,
   WAVE_UNIFORMS,
   waveDistance,
 } from "./nodes";
@@ -93,7 +95,8 @@ function HorizonShaderFloor() {
     const edgeFade = smoothstep(58, 12, dist);
     const waveD = waveDistance(wp);
     const rev = revealSurfaceMask(wp, WAVE_UNIFORMS.revealSurface);
-    const shockWave = max(rev.y.mul(WAVE_UNIFORMS.bandGlow.mul(0.35)), roomEdgeIntensity(wp, waveD, float(0.5)).mul(1.15));
+    const edgePulse = roomEdgeIntensity(wp, waveD, float(0.5));
+    const shockWave = max(rev.y.mul(WAVE_UNIFORMS.bandGlow.mul(0.65)), edgePulse.mul(2.4));
     const waveGlow = WAVE_UNIFORMS.bandColor.rgb.mul(shockWave).mul(edgeFade);
 
     const outCol = col.mul(edgeFade).add(waveGlow).mul(fogTransmittance(wp));
@@ -101,7 +104,7 @@ function HorizonShaderFloor() {
     const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
     m.fog = false;
     m.colorNode = vec4(outCol, edgeFade.mul(0.92));
-    m.mrtNode = mrt({ output, emissive: majorRing.mul(crimson).mul(arcPulse).mul(0.55).mul(edgeFade).add(waveGlow.mul(1.2)) });
+    m.mrtNode = mrt({ output, emissive: majorRing.mul(crimson).mul(arcPulse).mul(0.55).mul(edgeFade).add(waveGlow.mul(1.8)) });
     return m;
   }, []);
 
@@ -182,7 +185,7 @@ function MonolithSanctuary() {
     const waveD = waveDistance(wp);
     const rev = revealSurfaceMask(wp, WAVE_UNIFORMS.revealSurface);
     const pulseEdge = roomEdgeIntensity(wp, waveD, float(0.35));
-    const shockGlow = WAVE_UNIFORMS.bandColor.rgb.mul(max(rev.y.mul(WAVE_UNIFORMS.bandGlow), pulseEdge.mul(1.25))).mul(fogTransmittance(wp));
+    const shockGlow = WAVE_UNIFORMS.bandColor.rgb.mul(max(rev.y.mul(WAVE_UNIFORMS.bandGlow), pulseEdge.mul(2.2))).mul(fogTransmittance(wp));
 
     const foggedBase = obsidian.add(steelRim).mul(fogTransmittance(wp)).mul(rev.x);
     const glowLine = conduitTint.mul(activeLine).mul(float(1.1).add(sig.mul(1.5))).mul(fogTransmittance(wp)).mul(rev.x);
@@ -419,6 +422,15 @@ export function NeuralConstellationPoints() {
 
 /** Brand-new custom procedural obsidian & neural-conduit architectural shader environment replacing Brice's Atrium. */
 export function CyberSanctuaryBackground() {
+  useLayoutEffect(() => {
+    atriumWorldBox.set(new THREE.Vector3(-28, -2, -28), new THREE.Vector3(16, 22, 16));
+    treeWorldBox.set(new THREE.Vector3(-13.5, 0, -10.5), new THREE.Vector3(-8.5, 6.2, -5.5));
+    return () => {
+      atriumWorldBox.makeEmpty();
+      treeWorldBox.makeEmpty();
+    };
+  }, []);
+
   return (
     <group>
       <HorizonShaderFloor />
