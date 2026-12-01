@@ -15,7 +15,7 @@ import {
   SkyDome,
   VolumetricFog,
 } from "./Atrium";
-import { CyberSanctuaryBackground, NeuralConstellationPoints } from "./CustomBackground";
+import { CyberSanctuaryBackground } from "./CustomBackground";
 import { Chamber, Curtain, Marks3D } from "./Chamber";
 import { CameraRig, PostFX, RevealController } from "./CameraPost";
 
@@ -38,7 +38,6 @@ const SCENE_ITEMS: SceneItemDef[] = [
   { id: "curtain", position: [-6, -0.06, -6], render: () => <Curtain /> },
   { id: "marks", position: [-6, -0.06, -6], render: () => <Marks3D /> },
   { id: "atrium", position: [-6, -0.06, -6], render: () => <CyberSanctuaryBackground /> },
-  { id: "atriumPoints", position: [-6, -0.06, -6], render: () => <NeuralConstellationPoints /> },
   { id: "dust", position: [0, 0, 0], render: () => <DustField /> },
   { id: "shaftA", position: [-5.388, -0.902, -1.424], rotation: [0, 0, 1.717], render: () => <LightShafts /> },
   { id: "shaftB", position: [-3, 0, 5], scale: [0.5, 1, 0.6], render: () => <LightShafts /> },

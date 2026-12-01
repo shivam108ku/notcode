@@ -2,9 +2,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three/webgpu";
 import {
   abs,
-  attribute,
-  cameraProjectionMatrix,
-  cameraViewMatrix,
   clamp,
   dot,
   float,
@@ -14,7 +11,6 @@ import {
   mix,
   mrt,
   mx_noise_float,
-  normalize,
   normalWorld,
   output,
   positionLocal,
@@ -30,9 +26,7 @@ import {
   vec4,
 } from "three/tsl";
 import { revealTrack } from "../state/controls";
-import { quality } from "../state/quality";
 import {
-  aboutPointScan,
   atriumWorldBox,
   createEdgeOverlayGeometry,
   edgeOverlayMaterialBase,
@@ -41,8 +35,6 @@ import {
   revealSurfaceMask,
   roomEdgeIntensity,
   SHADER_UNIFORMS,
-  TRAIL_UNIFORMS,
-  trailPointBoost,
   treeWorldBox,
   WAVE_UNIFORMS,
   waveDistance,
@@ -292,132 +284,6 @@ function OrbitalArchRings() {
       </mesh>
     </group>
   );
-}
-
-/** Interactive 3D Quantum Gyro-Lotus & Pulsar Core (playable on loader via cursor + illuminated on /about). */
-export function NeuralConstellationPoints() {
-  const { geo, mat } = useMemo(() => {
-    const scale = quality.tier <= 1 ? 0.55 : quality.tier === 2 ? 0.78 : 1;
-    const count = Math.max(6000, Math.floor(18000 * scale));
-    const pos = new Float32Array(count * 3);
-    const rnd = new Float32Array(count);
-
-    const cx = -5.0;
-    const cy = 2.95;
-    const cz = -2.2;
-    const coreCut = Math.floor(count * 0.36);
-    const ringsCut = Math.floor(count * 0.72);
-    const golden = Math.PI * (3 - Math.sqrt(5));
-
-    for (let i = 0; i < count; i++) {
-      let x = 0;
-      let y = 0;
-      let z = 0;
-      if (i < coreCut) {
-        // Fibonacci spherical pulsar core + organic shimmer shell
-        const k = i / coreCut;
-        const py = 1 - k * 2;
-        const r = Math.sqrt(Math.max(0, 1 - py * py));
-        const th = golden * i;
-        const rad = (i % 5 === 0 ? 0.52 : 0.92) + Math.sin(th * 3 + py * 5) * 0.08;
-        x = cx + Math.cos(th) * r * rad;
-        y = cy + py * rad;
-        z = cz + Math.sin(th) * r * rad;
-      } else if (i < ringsCut) {
-        // Three canted interlocking kinetic gyroscope orbital rings
-        const ringIdx = (i - coreCut) % 3;
-        const th = ((i - coreCut) / (ringsCut - coreCut)) * Math.PI * 2 * 23;
-        const ringR = (ringIdx === 0 ? 1.55 : ringIdx === 1 ? 1.98 : 2.38) + Math.sin(th * 6) * 0.05;
-        const rx = Math.cos(th) * ringR;
-        const rz = Math.sin(th) * ringR;
-        const ry = Math.cos(th * 3) * 0.04;
-        const ax = ringIdx === 0 ? 0.58 : ringIdx === 1 ? -0.64 : 0.14;
-        const az = ringIdx === 0 ? 0.35 : ringIdx === 1 ? -0.45 : 0.92;
-        const y1 = ry * Math.cos(ax) - rz * Math.sin(ax);
-        const z1 = ry * Math.sin(ax) + rz * Math.cos(ax);
-        const x2 = rx * Math.cos(az) - y1 * Math.sin(az);
-        const y2 = rx * Math.sin(az) + y1 * Math.cos(az);
-        x = cx + x2;
-        y = cy + y2;
-        z = cz + z1;
-      } else {
-        // Double helical flux ribbons gracefully crowning the pedestal and top
-        const u = (i - ringsCut) / Math.max(1, count - ringsCut);
-        const strand = i % 2;
-        const ang = u * Math.PI * 8 + strand * Math.PI;
-        const flare = 0.35 + Math.sin(u * Math.PI) * 1.45;
-        x = cx + Math.cos(ang) * flare + Math.sin(i * 12.9898) * 0.06;
-        y = 0.35 + u * 5.2 + Math.cos(i * 78.233) * 0.05;
-        z = cz + Math.sin(ang) * flare + Math.sin(i * 39.425) * 0.06;
-      }
-
-      pos[i * 3] = x;
-      pos[i * 3 + 1] = y;
-      pos[i * 3 + 2] = z;
-      rnd[i] = Math.abs(Math.sin(i * 91.3458));
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geometry.setAttribute("aRandom", new THREE.BufferAttribute(rnd, 1));
-
-    const wp = positionWorld;
-    const randAttr = attribute("aRandom", "float");
-
-    // Interactive cursor repulsion & crimson plasma ignite playable on the entry loader screen!
-    const clip = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(wp, 1));
-    const ndc = clip.xy.div(max(clip.w, 1e-4));
-    const scr = vec2(ndc.x.mul(0.5).add(0.5).mul(TRAIL_UNIFORMS.size.x), float(0.5).sub(ndc.y.mul(0.5)));
-    const curDist = length(scr.sub(TRAIL_UNIFORMS.pointer));
-    const playField = smoothstep(0.28, 0.02, curDist);
-
-    const centerLocal = vec3(cx, cy, cz);
-    const outDir = normalize(positionLocal.sub(centerLocal).add(vec3(0.001, 0.001, 0.001)));
-    const swirlVec = vec3(outDir.z.negate(), sin(randAttr.mul(6.28).add(time.mul(2.5))).mul(0.35), outDir.x);
-    const idleFloat = vec3(
-      sin(time.mul(0.9).add(randAttr.mul(6.28))).mul(0.04),
-      sin(time.mul(1.25).add(positionLocal.x)).mul(0.05),
-      sin(time.mul(0.8).add(positionLocal.z)).mul(0.04)
-    );
-    const animatedPos = positionLocal.add(idleFloat).add(outDir.add(swirlVec.mul(0.55)).mul(playField.mul(0.75)));
-
-    const scan = aboutPointScan(wp, float(0.15));
-    const tBoost = trailPointBoost(wp, TRAIL_UNIFORMS.treeWork);
-    const pulse = pow(sin(wp.y.mul(1.8).sub(time.mul(2.2)).add(randAttr.mul(6.28))).mul(0.5).add(0.5), 5);
-
-    const crimson = vec3(1.0, 0.14, 0.24);
-    const pearl = vec3(0.92, 0.96, 1.0);
-    const baseCol = mix(pearl, crimson, clamp(pulse.mul(0.55).add(tBoost.boost.mul(0.85)).add(playField.mul(1.1)), 0, 1));
-
-    const vis = clamp(
-      scan.x.mul(0.98).add(tBoost.boost.mul(0.85)).add(tBoost.reveal.mul(0.6)),
-      0,
-      1
-    );
-    const m = new THREE.PointsNodeMaterial({
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      transparent: true,
-      sizeAttenuation: true,
-    });
-    m.fog = false;
-    m.positionNode = animatedPos;
-    m.sizeNode = float(0.058).add(tBoost.swell.mul(0.04)).add(playField.mul(0.05));
-    m.colorNode = vec4(baseCol.mul(vis), vis.mul(0.88));
-    m.mrtNode = mrt({ output, emissive: baseCol.mul(vis).mul(float(0.75).add(playField.mul(0.85))) });
-
-    return { geo: geometry, mat: m };
-  }, []);
-
-  useEffect(
-    () => () => {
-      geo.dispose();
-      mat.dispose();
-    },
-    [geo, mat]
-  );
-
-  return <points geometry={geo} material={mat} />;
 }
 
 /** Brand-new custom procedural obsidian & neural-conduit architectural shader environment replacing Brice's Atrium. */
